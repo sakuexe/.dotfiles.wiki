@@ -50,3 +50,13 @@ Host supermega
 Sources and additional information:
 
 - [How To Create SSH Alias In Linux - Sk (OSTechnix)](https://ostechnix.com/how-to-create-ssh-alias-in-linux/)
+
+# Markdown
+
+## Converting markdown to PDF
+
+```bash
+nix-shell --pure -p pandoc librsvg -p texlive.combined.scheme-full \
+--run "pandoc INPUTFILE.md -o OUTPUTFILE.pdf -V 'fontfamily:dejavu' \
+-V colorlinks=true -V geometry:margin=1in"
+```
