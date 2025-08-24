@@ -60,3 +60,19 @@ nix-shell --pure -p pandoc librsvg -p texlive.combined.scheme-full \
 --run "pandoc INPUTFILE.md -o OUTPUTFILE.pdf -V 'fontfamily:dejavu' \
 -V colorlinks=true -V geometry:margin=1in"
 ```
+
+## edit history with git
+
+### Remove a file from a recent history
+
+```
+# example: fix last 3 commits
+git rebase -i HEAD~3
+# change the commits that touched .env from 'pick' to 'edit' (or 'e')
+# for each stop:
+git rm --cached --ignore-unmatch .env
+git commit --amend --no-edit
+git rebase --continue
+
+git push --force-with-lease
+```
